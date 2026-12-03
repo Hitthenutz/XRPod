@@ -74,7 +74,8 @@ void scanI2c() {
     }
   }
   if (found == 0) {
-    Serial.println("[i2c]   nothing found. Check: 3V3 and GND connected, SDA on GPIO21, SCL on GPIO22,");
+    Serial.printf("[i2c]   nothing found. Check: 3V3 and GND connected, SDA on GPIO%u, SCL on GPIO%u,\n",
+                  cfg::kI2cSda, cfg::kI2cScl);
     Serial.println("[i2c]   and that the sensor's pins really touch (solder or press them in firmly).");
   }
 }
