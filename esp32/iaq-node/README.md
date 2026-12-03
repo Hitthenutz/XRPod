@@ -17,6 +17,12 @@ ESP32, as long as each board keeps its own 3V3:
 | SDA (or SDI) | **GPIO 21** (label D21 / G21) |
 | SCL (or SCK) | **GPIO 22** (label D22 / G22) |
 
+**ESP32-S3 DevKit (N16R8):** it has no GPIO 22, so on the S3 the firmware
+uses **SDA = GPIO 8** and **SCL = GPIO 9** (same as the scent node's S3).
+3V3 and GND are the same. Build with `env:esp32s3`. The board has two
+USB-C ports: upload through the one Windows lists as "USB Serial Device"
+(303A:1001) and watch the Serial Monitor on the CH343 one (marked COM).
+
 Leave SDO, CS and INT unconnected. Sharing GND between the two ESP32s is
 fine; **never connect one ESP32's 3V3 to the other's**. Both boards are
 powered over their own USB.

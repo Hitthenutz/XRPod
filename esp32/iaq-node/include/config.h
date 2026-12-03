@@ -10,8 +10,15 @@ namespace cfg {
 // This ESP32's own pins. Power the sensor from THIS board's 3V3 (not 5V, and
 // never join two ESP32s' 3V3 pins). Sharing GND with the scent ESP32 on the
 // same breadboard is fine.
+#if defined(CONFIG_IDF_TARGET_ESP32S3)
+// ESP32-S3 DevKit (N16R8): no GPIO 22; same pins as the scent node's S3
+constexpr uint8_t kI2cSda = 8;
+constexpr uint8_t kI2cScl = 9;
+#else
+// ESP32 WROOM-32 DevKit (README wiring)
 constexpr uint8_t kI2cSda = 21;
 constexpr uint8_t kI2cScl = 22;
+#endif
 // Tried in this order: 0x77 (Adafruit, most boards) then 0x76 (Pimoroni, or
 // SDO tied to GND). Whichever answers is used.
 constexpr uint8_t kBmeAddresses[] = {0x77, 0x76};
